@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Random Users</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body
+    class="bg-gray-900 text-gray-100 min-h-screen flex flex-col items-center py-10 transition-all duration-300"
+  >
+    <!-- Header Start -->
+    <div class="w-full flex flex-col items-center gap-4 mb-8">
+      <h1 class="text-3xl font-bold">🎲 Random Users</h1>
+
+      <div class="flex flex-wrap gap-3 items-center justify-center mt-4">
+        <select
+          id="genderFilter"
+          class="px-3 py-2 rounded-lg border border-gray-700 bg-gray-800 text-gray-200"
+        >
+          <option value="">All Genders</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Loading Start -->
+    <div id="loading" class="text-gray-400 text-lg mb-6 hidden animate-pulse">
+      Loading users...
+    </div>
+    <!-- Loading End -->
+
+    <!-- Informasi Start -->
+    <div id="info" class="mb-4 text-sm text-gray-400">
+      Showing <span id="count">0</span> users
+    </div>
+    <!-- Informasi End -->
+
+    <!-- Users Generate Start -->
+    <div
+      id="users"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 max-w-6xl"
+    ></div>
+    <!-- Users Generate End -->
+
+    <!-- Button Generate More Start -->
+    <button
+      id="loadMore"
+      class="mt-10 px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow flex items-center gap-2 transition disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      <!-- SVG spinner Start -->
+      <svg
+        id="spinner"
+        class="hidden w-5 h-5 animate-spin text-white"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+        ></path>
+      </svg>
+      <!-- SVG spinner End -->
+      <span id="loadText">Load More</span>
+    </button>
+    <!-- Button Generate More End -->
+
+    <!-- Script Jquery  -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Script Tailwind  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Script Generate Users -->
+    <script src="script.js"></script>
+  </body>
+</html>
